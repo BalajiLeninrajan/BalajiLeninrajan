@@ -180,6 +180,9 @@ html { overscroll-behavior: none; }
 .project-art > iframe { position: absolute; inset: 0; opacity: 0; transition: opacity .15s; }
 .project-art > iframe.is-ready { opacity: 1; }
 
+/* In a phone's open row the art sits above the copy. */
+.project-row .project-art { margin-bottom: 12px; }
+
 /* Each card is the package's .accent-card with its art on top, at the
    control radius, with the aspect ratio pinned so the grid does not reflow
    as the frame loads. */
@@ -306,4 +309,74 @@ html { overscroll-behavior: none; }
 @media (prefers-reduced-motion: reduce) {
   .avo { animation: none; }
   .avo-computer { display: none; }
+}
+
+/* ── Avocado below 1000px ─────────────────────────────────────────────────
+   There is no sidebar to fall down, so the avocado waves beside the name and
+   a second one drops out of the last row onto the computer above the footer.
+   Same sheets and frames as above, at a fixed 2px cell: 124x106 for the
+   avocado and 80x80 for the computer. The script after the sidebar one adds
+   .is-down on a tap and .is-landed once the stage is on screen. */
+.avo-hero, .avo-stage { display: none; }
+@media (max-width: 999px) {
+  .page-main { padding-bottom: 0; }
+  .intro { position: relative; }
+  .intro .lede { padding-right: 124px; }
+  .avo-hero, .avo-stage { --avo-cell: 2px; display: block; }
+  .avo-hero, .avo-stage-avo {
+    position: absolute;
+    width: 124px;
+    height: 106px;
+    background: url("../img/avo.png?v=2") 0 0 / 744px 100% no-repeat;
+    image-rendering: pixelated;
+  }
+  .avo-hero {
+    top: 4px;
+    right: -8px;
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    animation: avo-wave 1.3s steps(1, end) infinite;
+  }
+  .avo-hero:focus-visible { outline: 2px solid var(--mauve); outline-offset: 2px; }
+  .avo-hero.is-down { animation: avo-stars 1.2s steps(1, end) infinite; }
+
+  .avo-stage {
+    position: relative;
+    height: 176px;
+    margin-top: 40px;
+    overflow: clip;
+    pointer-events: none;
+  }
+  .avo-stage-avo {
+    left: calc(50% - 62px);
+    bottom: 60px;
+    background-position-x: -248px;
+    translate: 0 -170px;
+  }
+  .avo-stage-computer {
+    position: absolute;
+    left: calc(50% - 40px);
+    bottom: 0;
+    width: 80px;
+    height: 80px;
+    background: url("../img/avo-computer.png?v=3") 0 0 / 200% 100% no-repeat;
+    image-rendering: pixelated;
+  }
+  /* The stars and "Help" wait out the .55s fall. */
+  .is-landed .avo-stage-avo {
+    translate: 0 0;
+    transition: translate .55s steps(14, end);
+    animation: avo-stars 1.2s steps(1, end) .55s infinite;
+  }
+  .is-landed .avo-stage-computer { background-position-x: 100%; transition: background-position-x 0s .55s; }
+}
+@media (min-width: 521px) and (max-width: 999px) { .avo-hero { top: -16px; } }
+@media (max-width: 999px) and (prefers-reduced-motion: reduce) {
+  .avo-hero { animation: none; }
+  .avo-hero.is-down, .avo-stage-avo { animation: none; background-position-x: -496px; }
+  .avo-stage-avo { translate: 0 0; }
+  .avo-stage-computer { background-position-x: 100%; }
+  .is-landed :is(.avo-stage-avo, .avo-stage-computer) { animation: none; transition: none; }
 }
