@@ -19,7 +19,7 @@
       href="https://cdn.jsdelivr.net/gh/BalajiLeninrajan/catppuccin-neu@v2.0.1/css/index.css"
       rel="stylesheet"
     />
-    <link href="css/style.css?v=35" rel="stylesheet" />
+    <link href="css/style.css?v=36" rel="stylesheet" />
     <script>
       !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
       posthog.init("phc_zSX6drBG3mEQYboqHpWNu9L7AW3ZzRPhFGoS68asCHQz", {
@@ -174,6 +174,11 @@
             ></a>
           </div>
           <div class="avo-perch"></div>
+          <button
+            class="avo-hero"
+            type="button"
+            aria-label="Knock the avocado over"
+          ></button>
         </aside>
         <div class="avo-rail" aria-hidden="true"><div class="avo"></div></div>
         <div class="avo-computer" aria-hidden="true"></div>
@@ -1113,33 +1118,6 @@
               <div class="accordion project-row">
                 <label>
                   <input type="radio" name="projects" />
-                  <p>dmscast</p>
-                  <span class="cn-meta">QML · JavaScript</span>
-                </label>
-                <div class="fold">
-                  <div>
-                    <p>
-                      A Raycast-style calculator for the DankMaterialShell
-                      launcher that answers maths, unit and currency
-                      conversions, and time zone questions as you type.
-                    </p>
-                    <div class="project-links cn-cluster cn-gap-16 cn-mt-16">
-                      <a
-                        class="btn is-icon is-lg cn-tone-mauve cn-raised-soft cn-pressable"
-                        href="https//github.com/BalajiLeninrajan/dmscast"
-                        target="_blank"
-                        rel="noopener"
-                        aria-label="GitHub"
-                        title="github.com/BalajiLeninrajan/dmscast"
-                        ><svg aria-hidden="true"><use href="#i-github" /></svg
-                      ></a>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="accordion project-row">
-                <label>
-                  <input type="radio" name="projects" />
                   <p>maram</p>
                   <span class="cn-meta">Rust · Git · Zellij</span>
                 </label>
@@ -1195,6 +1173,10 @@
             </div>
           </section>
         </div>
+      </div>
+      <div class="avo-stage" aria-hidden="true">
+        <div class="avo-stage-avo"></div>
+        <div class="avo-stage-computer"></div>
       </div>
     </main>
     <footer class="page-footer">
@@ -1268,22 +1250,32 @@
       }
     </script>
     <!-- Project art. Each card shows its scene's still until it is first
-         hovered, then loads the scene (art/<name>.html) over the still,
+         played, then loads the scene (art/<name>.html) over the still,
          holding the same first frame. Hovering plays the scene forward and
          leaving plays it back, as does keyboard focus; see art/scene.js.
-         Nothing runs on a card the pointer isn't on. -->
+         On a phone the cards are hidden, so each project row gets a copy of
+         its card's art in its fold, which plays while the row is open.
+         Nothing runs on a card the pointer isn't on or in a closed row. -->
     <script>
       (() => {
-        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        for (const card of document.querySelectorAll(".project-card")) {
-          const art = card.querySelector(".project-art");
-          const name = art?.querySelector("img")?.src.match(/([\w-]+)\.webp$/)?.[1];
-          if (!name) continue;
+        const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const sceneName = (art) => art.querySelector("img").src.match(/([\w-]+)\.webp$/)[1];
+
+        // Returns a function that plays ("play") or reverses ("rewind") the scene.
+        const player = (art) => {
+          const name = sceneName(art);
           let frame = null;
           let ready = false;
           let want = "rewind";
           const send = () => ready && frame.contentWindow.postMessage(want, "*");
-          const go = (dir) => {
+          addEventListener("message", (e) => {
+            if (!frame || e.source !== frame.contentWindow || e.data !== "ready") return;
+            ready = true;
+            frame.classList.add("is-ready");
+            send();
+          });
+          return (dir) => {
+            if (still) return;
             want = dir;
             if (!frame && dir === "play") {
               frame = document.createElement("iframe");
@@ -1294,12 +1286,13 @@
             }
             send();
           };
-          addEventListener("message", (e) => {
-            if (!frame || e.source !== frame.contentWindow || e.data !== "ready") return;
-            ready = true;
-            frame.classList.add("is-ready");
-            send();
-          });
+        };
+
+        const arts = new Map();
+        for (const card of document.querySelectorAll(".project-card")) {
+          const art = card.querySelector(".project-art");
+          arts.set(sceneName(art), art);
+          const go = player(art);
           const keyFocus = () => card.matches(":has(:focus-visible)");
           card.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && go("play"));
           card.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && !keyFocus() && go("rewind"));
@@ -1308,6 +1301,27 @@
             if (!card.contains(e.relatedTarget) && !card.matches(":hover")) go("rewind");
           });
         }
+
+        const syncs = [];
+        for (const thumb of document.querySelectorAll(".project-thumb")) {
+          const row = thumb.closest(".project-row");
+          const art = arts.get(thumb.src.match(/([\w-]+)\.svg$/)[1]).cloneNode(true);
+          row.querySelector(".fold > div").prepend(art);
+          const go = player(art);
+          const input = row.querySelector("input");
+          let open = false;
+          const sync = () => {
+            const now = input.checked || row.hasAttribute("data-open");
+            if (now !== open) go((open = now) ? "play" : "rewind");
+          };
+          new MutationObserver(sync).observe(row, { attributeFilter: ["data-open"] });
+          syncs.push(sync);
+        }
+        // Opening a row unchecks the last one without an event there, and a tap
+        // on an open row unchecks it by script, so every row looks after a click.
+        const syncAll = () => syncs.forEach((sync) => sync());
+        document.addEventListener("change", syncAll);
+        document.addEventListener("click", syncAll);
       })();
     </script>
     <script>
@@ -1385,6 +1399,29 @@
         addEventListener("resize", measure);
         still.addEventListener("change", measure);
         measure();
+      })();
+    </script>
+    <script>
+      // The avocado below 1000px: a tap knocks the waving one over for a moment,
+      // and the one above the footer drops onto its computer once the stage is on
+      // screen, then resets when the stage has left it.
+      (() => {
+        const hero = document.querySelector(".avo-hero");
+        let up;
+        hero.addEventListener("click", () => {
+          hero.classList.add("is-down");
+          clearTimeout(up);
+          up = setTimeout(() => hero.classList.remove("is-down"), 1600);
+        });
+        const stage = document.querySelector(".avo-stage");
+        new IntersectionObserver(
+          (entries) => {
+            const { intersectionRatio: seen } = entries.at(-1);
+            if (seen >= 0.9) stage.classList.add("is-landed");
+            else if (seen === 0) stage.classList.remove("is-landed");
+          },
+          { threshold: [0, 0.9] },
+        ).observe(stage);
       })();
     </script>
     <!-- PostHog autocaptures clicks already; these three events name the
