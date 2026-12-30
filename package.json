@@ -20,6 +20,7 @@
     "esbuild": "^0.28.2",
     "purgecss": "^9.1.0",
     "subset-font": "^2.10.0",
+    "svgo": "^4.1.0",
     "typescript": "^6.0.3"
   }
 }

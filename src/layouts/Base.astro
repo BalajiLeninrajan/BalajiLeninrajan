@@ -7,10 +7,8 @@ import type { HTMLAttributes } from "astro/types";
 
 interface Props extends HTMLAttributes<"html"> {
   title: string;
-  /** Fetch Inter right away. Only for a page whose first screen uses it. */
-  preloadInter?: boolean;
 }
-const { title, preloadInter, ...html } = Astro.props;
+const { title, ...html } = Astro.props;
 
 const face = (family: string, url: string) =>
   `@font-face{font-family:"${family}";src:url(${url}) format("woff2");font-weight:100 900;font-display:swap}`;
@@ -23,7 +21,6 @@ const faces = face("Inter", inter) + face("JetBrains Mono", jetbrainsMono);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    {preloadInter && <link rel="preload" href={inter} as="font" type="font/woff2" crossorigin />}
     <style is:inline set:html={faces}></style>
     <slot name="head" />
   </head>
