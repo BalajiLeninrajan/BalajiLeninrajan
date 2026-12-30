@@ -17,6 +17,7 @@ pnpm check     # type checks
 - `styles/` has one file per part of the page, listed in `index.css`. They sit on top of [catppuccin-neu](https://catppuccin-neu.balajileninrajan.dev).
 - `scripts/` has the browser code.
 - `pages/art/` has the project scenes, the animations that play on hover. `scenes/` has the longer code behind some of them.
+- `../functions/where.ts` runs on Cloudflare and tells the analytics which region a visitor is in.
 - `../build/shrink.ts` runs after the build and removes unused CSS and font glyphs.
 
 ## Adding a project
