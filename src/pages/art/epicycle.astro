@@ -1,0 +1,30 @@
+---
+import Scene from "../../layouts/Scene.astro";
+---
+
+<Scene title="epicycle">
+  <canvas aria-hidden="true"></canvas>
+  <script>
+    import "../../scenes/epicycle/scene";
+  </script>
+</Scene>
+
+<style is:global>
+  /* epicycle drawing my profile picture, the avocado holding a screen
+     that says Help: the drawing shared at
+     epicycle.balajileninrajan.dev/s/HnHR4KlU2iww, decoded with the
+     app's src/share/codec.ts. The scene keeps that link's settings:
+     8192 samples, 1000 circles, and a trail that fades over 1.5 loops
+     of the line. On hover the chain draws on for a fifth of a loop. Each frame draws the way
+     src/render/epicycles.ts does: circles biggest first, arrows tip
+     to tail, and the trail in 24 steps, with jumps at a quarter of
+     the line's opacity.
+
+     A canvas has no keyframes to pause, so a CSS animation drives --t
+     through the loop and each frame draws the chain at --t. Pausing or
+     rewinding the animation (scripts/scene.ts) holds or rewinds the drawing. */
+  @property --t { syntax: "<number>"; inherits: false; initial-value: 0; }
+  :root { animation: ec-t 1.6s ease-in-out both; }
+  @keyframes ec-t { from { --t: .8; } to { --t: 1; } }
+  canvas { display: block; width: 320px; height: 200px; }
+</style>

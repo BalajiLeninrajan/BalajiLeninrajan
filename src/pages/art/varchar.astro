@@ -1,0 +1,74 @@
+---
+import Scene from "../../layouts/Scene.astro";
+---
+
+<Scene title="varchar" compact>
+  <div class="vc cn-stack cn-gap-12">
+    <div class="vc-track" aria-hidden="true">
+      <span class="vc-rec is-row" style="flex: 3"></span>
+      <span class="vc-rec is-row" style="flex: 25"></span>
+      <span class="vc-rec is-lit" style="flex: 16"></span>
+      <span class="vc-rec is-lit" style="flex: 16"></span>
+      <span class="vc-rec is-lit" style="flex: 15"></span>
+      <span class="vc-slider"></span>
+    </div>
+    <pre class="pattern cn-code"><span class="re-lit">~R</span><span class="re-esc">\|</span><span class="re-lit">users</span><span class="re-esc">\|</span><span class="re-class">[^;]</span><span class="re-quant">*</span><span class="re-lit">;</span></pre>
+    <div class="dock terminal">
+      <span class="vc-slider"></span>
+      <pre>V2;<wbr>~S|users|id:I:!|name:T:?;<wbr><mark class="m1">~R|users|I1|TAda;</mark><wbr><mark class="m2">~R|users|I2|TBob;</mark><wbr><mark class="m3">~R|users|I3|TCy;</mark></pre>
+    </div>
+  </div>
+  <script>
+    import "../../scenes/varchar/sliders";
+  </script>
+</Scene>
+
+<style is:global>
+  /* varchar's own rules (web/src/styles/app.css), at a larger size. */
+  :root { --vc-match: color-mix(in srgb, var(--mauve) 38%, transparent); }
+  .re-meta { color: var(--mauve); font-weight: 800; }
+  .re-esc { color: var(--overlay-1); }
+  .re-class { color: var(--peach); }
+  .re-quant { color: var(--pink); font-weight: 800; }
+  .re-lit { color: var(--text); }
+  .pattern { margin: 0; font-size: 19px; font-weight: 650; line-height: 1.4; color: var(--subtext-1); }
+  .dock mark { padding: 1px 0; color: var(--text); background: var(--vc-match); border-radius: 4px; }
+  .vc-track { display: flex; gap: 2px; height: 22px; }
+  .vc-rec { min-width: 2px; border-radius: 2px; background: var(--surface-0); }
+  .vc-rec.is-row { background: var(--surface-1); }
+
+  .vc { width: 292px; }
+  .dock pre { margin: 0; font-size: 13px; line-height: 1.7; }
+
+  /* The current match is one mauve block that slides from row to row,
+     and a second one slides along the tape: on hover it steps from the
+     first match to the third. Each match's translucent wash sits over
+     the block, so the block shows through as solid mauve. A match never
+     wraps (| is a break-after character, so the string would otherwise
+     split mid-record); lines break at the <wbr> after each record
+     instead, so the block always covers one line. */
+  .dock, .vc-track { position: relative; isolation: isolate; }
+  .dock pre { position: relative; z-index: 1; }
+  .vc-track .vc-slider { z-index: 1; }
+  .vc-slider {
+    position: absolute; left: var(--x1); top: var(--y1); width: var(--w1); height: var(--h1);
+    border-radius: 4px; background: var(--mauve);
+    animation: slide 1.6s both;
+  }
+  .dock .vc-slider { margin: -1px -2px; padding: 1px 2px; }
+  .dock mark { white-space: nowrap; }
+  @keyframes slide {
+    0%, 6% { left: var(--x1); top: var(--y1); width: var(--w1); height: var(--h1); animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
+    40%, 56% { left: var(--x2); top: var(--y2); width: var(--w2); height: var(--h2); animation-timing-function: cubic-bezier(.65, 0, .35, 1); }
+    90%, 100% { left: var(--x3); top: var(--y3); width: var(--w3); height: var(--h3); }
+  }
+  /* A match's text is crust only while the block rests under it, and
+     fades back as the block leaves, so no text goes dark mid-slide. */
+  @keyframes cur1 { 0%, 6% { color: var(--crust); } 10%, 100% { color: var(--text); } }
+  @keyframes cur2 { 0%, 36% { color: var(--text); } 40%, 56% { color: var(--crust); } 60%, 100% { color: var(--text); } }
+  @keyframes cur3 { 0%, 86% { color: var(--text); } 90%, 100% { color: var(--crust); } }
+  .m1 { animation: cur1 1.6s both; }
+  .m2 { animation: cur2 1.6s both; }
+  .m3 { animation: cur3 1.6s both; }
+  .vc-rec.is-lit { background: var(--vc-match); }
+</style>

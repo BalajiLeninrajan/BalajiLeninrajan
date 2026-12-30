@@ -1,0 +1,37 @@
+---
+import type { LinkKind, ProjectLink } from "../data/projects";
+import IconButton from "./IconButton.astro";
+
+interface Props {
+  links: ProjectLink[];
+  large?: boolean;
+  class?: string;
+}
+const { links, large, class: className } = Astro.props;
+
+// `track` is the link name analytics.ts sends to PostHog.
+const kinds: Record<LinkKind, { label: string; icon: string; track: string }> = {
+  website: { label: "Website", icon: "globe", track: "site" },
+  github: { label: "GitHub", icon: "github", track: "repo" },
+  npm: { label: "npm", icon: "npm", track: "package" },
+  crates: { label: "crates.io", icon: "cargo", track: "package" },
+  pypi: { label: "PyPI", icon: "pypi", track: "package" },
+};
+
+const bareUrl = (href: string) => href.replace(/^https:\/\/(www\.)?|\/$/g, "");
+---
+
+<div class:list={["project-links cn-cluster", className]}>
+  {
+    links.map(({ kind, href, title = bareUrl(href) }) => (
+      <IconButton
+        icon={kinds[kind].icon}
+        label={kinds[kind].label}
+        href={href}
+        title={title}
+        large={large}
+        data-track={kinds[kind].track}
+      />
+    ))
+  }
+</div>

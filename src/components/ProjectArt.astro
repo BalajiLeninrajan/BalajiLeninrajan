@@ -1,0 +1,27 @@
+---
+// A project's still, drawn from its scene by scripts/art_stills.py.
+// scripts/project-art.ts loads the scene over it.
+import type { Project } from "../data/projects";
+
+type Props = NonNullable<Project["scene"]>;
+const { slug, alt } = Astro.props;
+
+const stills = import.meta.glob<string>("../images/stills/*.avif", {
+  query: "?url&no-inline",
+  import: "default",
+  eager: true,
+});
+const still = (width: number) => stills[`../images/stills/${slug}-${width}.avif`];
+---
+
+<div class="project-art" role="img" aria-label={alt} data-scene={slug}>
+  <img
+    src={still(640)}
+    srcset={[320, 640, 960].map((width) => `${still(width)} ${width}w`).join(", ")}
+    sizes="(min-width: 1000px) 310px, (min-width: 761px) 45vw, 92vw"
+    alt=""
+    width="960"
+    height="600"
+    loading="lazy"
+  />
+</div>

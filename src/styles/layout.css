@@ -1,0 +1,35 @@
+.app-shell { --page-gutter: clamp(16px, 3vw, var(--space-6)); }
+main { --page-pad: 32px 0 56px; }
+/* No rubber-band past the ends, so the avocado lands where the page stops. */
+html { overscroll-behavior: none; }
+@media (min-width: 521px) {
+  main { --page-pad: 72px 0 72px; }
+}
+
+/* Below 1000px the row wraps and the intro sits on top. From there the intro
+   takes 300 to 360px and stays put while the content scrolls. The content
+   keeps at least 520px, so the row fits at 1000px even with a classic
+   scrollbar taking 17px. */
+.split {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: 72px;
+}
+.split > .intro { flex: 1 1 100%; min-width: 0; }
+.split > .split-content { flex: 1 1 100%; min-width: 0; }
+@media (min-width: 761px) {
+  .split { row-gap: 72px; }
+}
+@media (min-width: 1000px) {
+  .split > .intro { flex: 1 1 300px; max-width: 360px; position: sticky; top: 72px; }
+  .split > .split-content { flex: 999 1 520px; }
+}
+
+.split-content { margin-top: 40px; }
+.split-content > section + section { margin-top: 16px; }
+@media (min-width: 761px) {
+  .split-content { margin-top: 0; }
+  .split-content > section + section { margin-top: 24px; }
+}

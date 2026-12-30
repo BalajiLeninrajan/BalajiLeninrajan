@@ -1,0 +1,22 @@
+---
+// A project's hover animation, framed by its card. See scripts/scene.ts for
+// how the card plays it, and styles/scene.css for the stage it is drawn on.
+import Base from "./Base.astro";
+import "../styles/scene.css";
+
+interface Props {
+  title: string;
+  compact?: boolean;
+}
+const { title, compact } = Astro.props;
+---
+
+<Base title={title} data-density={compact ? "compact" : undefined}>
+  <meta slot="head" name="robots" content="noindex" />
+  <body>
+    <slot />
+    <script>
+      import "../scripts/scene";
+    </script>
+  </body>
+</Base>

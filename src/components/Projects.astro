@@ -1,0 +1,20 @@
+---
+import { projects } from "../data/projects";
+import ProjectCard from "./ProjectCard.astro";
+import ProjectRow from "./ProjectRow.astro";
+---
+
+<section id="projects">
+  <h2 class="cn-microlabel cn-mb-0">Projects</h2>
+
+  {/* Wide screens: a card for each project with a scene, the rest as rows.
+       Phones: every project is a row. projects.css picks. */}
+  <div class="project-grid cn-grid-2 cn-gap-24">
+    {projects.filter((p) => p.scene).map((project) => <ProjectCard project={project} />)}
+  </div>
+
+  <h3 class="more-projects cn-label">More projects</h3>
+  <div class="accordion-stack">
+    {projects.map((project) => <ProjectRow project={project} />)}
+  </div>
+</section>

@@ -1,0 +1,31 @@
+---
+import Icon from "./Icon.astro";
+import IconButton from "./IconButton.astro";
+import { email } from "../data/contact";
+
+const resume =
+  "https://cdn.jsdelivr.net/gh/BalajiLeninrajan/resume@main/resume.pdf";
+
+const actions = [
+  { icon: "mail", label: "Email", href: `mailto:${email}`, title: email },
+  { icon: "github", label: "GitHub", href: "https://github.com/BalajiLeninrajan" },
+  { icon: "linkedin", label: "LinkedIn", href: "https://linkedin.com/in/balaji-leninrajan" },
+  { icon: "webring", label: "SE Webring", href: "https://se-webring.xyz/" },
+];
+---
+
+<aside id="about" class="intro">
+  <h1 class="cn-display is-sm">Hi, I'm <em>Balaji</em>.</h1>
+  <p class="lede">SE at UWaterloo. I make infra scale and backends fast.</p>
+  <a
+    class="btn btn-primary is-lg"
+    href={resume}
+    target="_blank"
+    rel="noopener"
+    download="Balaji-Leninrajan-Resume.pdf"><Icon name="file" />Resume</a
+  >
+  <div class="hero-actions cn-cluster cn-gap-16 cn-mt-24">
+    {actions.map((action) => <IconButton {...action} large />)}
+  </div>
+  <slot />
+</aside>

@@ -1,0 +1,58 @@
+---
+import Scene from "../../layouts/Scene.astro";
+---
+
+<Scene title="cfa-lsp" compact>
+  <div class="cl" aria-hidden="true">
+    <div class="codeblock is-numbered">
+      <pre is:raw><span><span class="tok-keyword">int</span> <span class="tok-fn">g</span>() { <span class="tok-keyword">return</span> <span class="tok-number">1</span>; }</span><span><span class="tok-keyword">double</span> <span class="tok-fn">g</span>() { <span class="tok-keyword">return</span> <span class="tok-number">2.5</span>; }</span><span class="h1"><span class="tok-keyword">int</span> c = <span class="cl-call tok-fn">g</span>();<span class="cl-hover"><span class="cl-sig"><span class="tok-keyword">int</span> <span class="tok-fn">g</span>()</span><span class="cl-meta">function · <code>overload.cfa:1</code> · 1 other overload</span></span></span><span class="h2"><span class="tok-keyword">double</span> d = <span class="cl-call tok-fn">g</span>();<span class="cl-hover"><span class="cl-sig"><span class="tok-keyword">double</span> <span class="tok-fn">g</span>()</span><span class="cl-meta">function · <code>overload.cfa:2</code> · 1 other overload</span></span></span></pre>
+    </div>
+  </div>
+</Scene>
+
+<style is:global>
+  /* cfa-lsp's hover on two calls of g, which is overloaded on its return
+     type only, as in cfa-lsp's tests/fixtures/translator/overload.cfa.
+     Each hover names the overload the resolver picked, in the markdown
+     describe() builds: the signature, then kind, location and the
+     overload count. */
+  /* The card hangs below the last line, so the block leaves room for it
+     under the code and the pair sits centered. */
+  .cl { width: 292px; margin-bottom: 52px; }
+  .cl .codeblock { overflow: visible; }
+  .cl .codeblock pre { white-space: pre; }
+  .cl-call { border-radius: 3px; }
+  /* The hover card draws what the package's .popover drew before 2.0.0
+     removed it: the strong edge, the card radius, the overlay fill and
+     the pop shadow. */
+  .cl-hover {
+    position: absolute; z-index: 80; top: calc(100% + 4px); left: calc(3ch + var(--space-3) - 11px);
+    padding: 8px 10px;
+    border: 1px solid var(--edge-strong); border-radius: var(--cn-radius-card);
+    background: var(--cn-surface-overlay); box-shadow: var(--shadow-pop);
+    white-space: nowrap;
+    opacity: 0;
+  }
+  .cl-hover > * { display: block; }
+  .cl-sig { font: var(--cn-type-code-weight) 13px/1.5 var(--mono); color: var(--subtext-1); }
+  .cl-meta { margin-top: 4px; font: 400 11px/1.4 var(--sans); color: var(--overlay-2); }
+  .cl-hover code { font: 400 10.5px/1 var(--mono); color: var(--subtext-0); }
+
+  /* The second call's hover is up; on hover the pointer moves to the
+     first call and its hover replaces the second. The call under the
+     pointer gets the hover range's wash while its card is up. */
+  .h2 .cl-hover { animation: cl-out 1.2s both; }
+  .h1 .cl-hover { animation: cl-in 1.2s both; }
+  .h2 .cl-call { animation: cl-wash-out 1.2s both; }
+  .h1 .cl-call { animation: cl-wash-in 1.2s both; }
+  @keyframes cl-out {
+    0%, 15% { opacity: 1; transform: none; animation-timing-function: var(--ease-in); }
+    35%, 100% { opacity: 0; transform: translateY(-4px); }
+  }
+  @keyframes cl-in {
+    0%, 50% { opacity: 0; transform: translateY(-4px); animation-timing-function: var(--ease-out); }
+    75%, 100% { opacity: 1; transform: none; }
+  }
+  @keyframes cl-wash-out { 0%, 28% { background: var(--surface-1); } 34%, 100% { background: transparent; } }
+  @keyframes cl-wash-in { 0%, 42% { background: transparent; } 48%, 100% { background: var(--surface-1); } }
+</style>

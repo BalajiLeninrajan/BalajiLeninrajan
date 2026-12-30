@@ -1,0 +1,27 @@
+/* Each project's still, from scripts/art_stills.py. scripts/project-art.ts
+   loads the scene in a frame over it, and the frame shows once it holds the
+   still's own first frame, so the swap doesn't flash. Neither takes the
+   pointer, so clicks reach the card's link. The aspect ratio is pinned so
+   nothing reflows as they load. */
+.project-art {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--surface-0);
+  border-radius: var(--cn-radius-control);
+  background: var(--base);
+}
+.project-art :is(img, iframe) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+  pointer-events: none;
+}
+.project-art > iframe { position: absolute; inset: 0; opacity: 0; transition: opacity .15s; }
+.project-art > iframe.is-ready { opacity: 1; }
+
+/* In a phone's open row the art sits above the copy. */
+.project-row .project-art { margin-bottom: 12px; }

@@ -1,0 +1,32 @@
+/* Phone: one list. Each row is the project's favicon beside the name and
+   its stack, with the chevron on the right. The favicons are the apps' own
+   mauve tiles, still and sized to the two lines of text, since a scene
+   shrunk to a thumbnail is unreadable. A project without a card has no
+   icon, so its name and stack start at the row's edge. The cards and the
+   "More projects" label are for wider screens. */
+.project-row > label {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 15px;
+  column-gap: 12px;
+  row-gap: 2px;
+}
+.project-row > label > .project-thumb { grid-row: 1 / 3; }
+.project-row > label > p { grid-column: 2; grid-row: 1; align-self: end; }
+.project-row > label > .cn-meta { grid-column: 2; grid-row: 2; align-self: start; }
+.project-row > label:not(:has(.project-thumb)) > :is(p, .cn-meta) { grid-column: 1 / 3; }
+.project-row > label::after { grid-column: 3; grid-row: 1 / 3; }
+
+.project-thumb {
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+/* Projects with a scene become cards, and the rest stay as plain rows. */
+@media (min-width: 761px) {
+  .project-row.has-card,
+  .project-thumb { display: none; }
+  .project-row > label { display: flex; }
+  .project-row > label > :is(p, .cn-meta) { align-self: auto; }
+}
