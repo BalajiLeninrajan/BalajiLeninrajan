@@ -45,7 +45,7 @@ def render(browser, name):
     for width in WIDTHS:
         size = (width, width * 200 // 320)
         still.resize(size, Image.Resampling.LANCZOS).save(
-            OUT / f"{name}-{width}.avif", quality=60, subsampling="4:4:4", speed=8
+            OUT / f"{name}-{width}.avif", quality=60, subsampling="4:4:4", speed=4
         )
     page.close()
     print(name)

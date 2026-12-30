@@ -7,7 +7,9 @@
   column-gap: 10px;
 }
 .intro > :not(.btn-primary, .hero-actions) { grid-column: 1 / -1; }
-.intro h1 { font-size: clamp(32px, 3.4vw, 36px); }
+/* build/shrink.ts makes Inter Display. `astro dev` has only the full Inter,
+   which looks the same. */
+.intro h1 { font-family: "Inter Display", var(--sans); font-size: clamp(32px, 3.4vw, 36px); }
 .intro .lede { margin: 12px 0 24px; font-size: var(--cn-type-lede-size); line-height: 1.5; }
 .intro > .btn-primary {
   min-height: var(--control-h);

@@ -12,8 +12,8 @@
    pose's lowest lit row is 9 above the bottom edge. The computer is 40x40
    with an unlit top row, so the rail ends 30 cells above the footer. */
 :root {
-  --avo-sheet: url("../images/avo.png");
-  --avo-computer-sheet: url("../images/avo-computer.png");
+  --avo-sheet: url("../images/avo.webp");
+  --avo-computer-sheet: url("../images/avo-computer.webp");
 }
 .avo-perch { margin-top: 40px; }
 .avo-rail {

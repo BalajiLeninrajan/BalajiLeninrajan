@@ -96,14 +96,18 @@ function runAfterFirstPaint(page: string) {
 
 const ENTITIES: Record<string, string> = { lt: "<", gt: ">", amp: "&", quot: '"' };
 
-/** Every character the pages can show. */
-function shownCharacters(pages: string[]) {
-  const text = pages
-    .join("")
+/** The text in some HTML, without its tags. */
+function textOf(html: string) {
+  return html
     .replace(/<(style|script)[\s\S]*?<\/\1>/g, "")
     .replace(/<[^>]+>/g, "")
     .replace(/&#(\d+);/g, (_, code: string) => String.fromCodePoint(Number(code)))
     .replace(/&(\w+);/g, (entity, name: string) => ENTITIES[name] ?? entity);
+}
+
+/** Every character the pages can show. */
+function shownCharacters(pages: string[]) {
+  const text = textOf(pages.join(""));
   // The styles set some labels in capitals the HTML doesn't contain, and CSS
   // counters and text-overflow draw the digits and the ellipsis.
   return [...new Set(`${text}${text.toUpperCase()}0123456789…`)].join("");
@@ -113,17 +117,44 @@ function shownCharacters(pages: string[]) {
 // ask for. Inter's many alternate letterforms are a fifth of its size.
 const FONT_FEATURES = ["calt", "ccmp", "kern", "liga", "locl", "mark", "mkmk", "tnum"];
 
-/** Writes a copy of a font with only these characters and returns its name. */
-async function shrinkFont(assets: string, name: string, characters: string) {
+/**
+ * Writes a copy of a font with only these characters and returns its name.
+ * `axes` pins or narrows the font's other axes.
+ */
+async function shrinkFont(
+  assets: string,
+  name: string,
+  characters: string,
+  axes: Record<string, number> = {},
+) {
   const font = await subsetFont(await readFile(join(assets, name)), characters, {
     targetFormat: "woff2",
-    variationAxes: { wght: { min: 400, max: 800 } },
+    variationAxes: { wght: { min: 400, max: 800 }, ...axes },
     keepFeatures: FONT_FEATURES,
   });
   const hash = createHash("sha256").update(font).digest("hex").slice(0, 8);
   const newName = name.replace(/\.[^.]+\.woff2$/, `.${hash}.woff2`);
   await writeFile(join(assets, newName), font);
   return newName;
+}
+
+/**
+ * Inter has a separate drawing for large text, and carrying both was two
+ * fifths of the font. On the site only the h1 is large, so it gets those few
+ * letters in the page itself, as the "Inter Display" that intro.css asks for,
+ * and the site's Inter stays at 16, the middle of its 14 to 18px text.
+ */
+async function addHeadingFont(page: string, inter: Buffer) {
+  const [heading] = page.match(/<h1[\s\S]*?<\/h1>/) ?? [];
+  if (!heading) throw new Error("shrink: the page has no <h1> to make a font for");
+  const font = await subsetFont(inter, textOf(heading), {
+    targetFormat: "woff2",
+    variationAxes: { wght: 700, opsz: 32 },
+    keepFeatures: FONT_FEATURES,
+  });
+  const url = `data:font/woff2;base64,${font.toString("base64")}`;
+  const face = `@font-face{font-family:"Inter Display";src:url(${url}) format("woff2");font-weight:700}`;
+  return page.replace("<style>", () => `<style>${face}`);
 }
 
 export default function shrink(): AstroIntegration {
@@ -146,8 +177,13 @@ export default function shrink(): AstroIntegration {
           const characters = shownCharacters(group.map((i) => pages[i]));
           for (const font of fonts) {
             if (!group.some((i) => pages[i].includes(font))) continue;
-            const newName = await shrinkFont(assets, font, characters);
+            const isSiteInter = group === groups[1] && font.startsWith("inter");
+            const axes: Record<string, number> = isSiteInter ? { opsz: 16 } : {};
+            const newName = await shrinkFont(assets, font, characters, axes);
             for (const i of group) pages[i] = pages[i].replaceAll(font, newName);
+            if (!isSiteInter) continue;
+            const inter = await readFile(join(assets, font));
+            for (const i of group) pages[i] = await addHeadingFont(pages[i], inter);
           }
         }
         await Promise.all(fonts.map((font) => rm(join(assets, font))));

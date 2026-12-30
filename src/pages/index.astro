@@ -1,4 +1,5 @@
 ---
+import inter from "@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2?url";
 import Experience from "../components/Experience.astro";
 import IconSprite from "../components/IconSprite.astro";
 import Intro from "../components/Intro.astro";
@@ -10,7 +11,7 @@ import favicon from "../images/favicon.png?inline";
 import "../styles/index.css";
 ---
 
-<Base title="Balaji Leninrajan" preloadInter>
+<Base title="Balaji Leninrajan">
   <Fragment slot="head">
     <meta
       name="description"
@@ -20,6 +21,9 @@ import "../styles/index.css";
   </Fragment>
 
   <body class="app-shell" style="--page-width: 1120px">
+    {/* Fetches Inter early. In <head>, Chrome would hold the first paint until
+        the font arrived, about 200ms on a phone. */}
+    <link rel="preload" href={inter} as="font" type="font/woff2" crossorigin />
     <IconSprite />
     <ScrollCue />
     <main class="page-main">
