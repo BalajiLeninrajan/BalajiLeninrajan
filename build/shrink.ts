@@ -1,7 +1,8 @@
 // The last build step. Once Astro has written the pages, it looks at what they
 // really use and drops the rest: CSS rules no element matches, and font glyphs
 // no page shows. Neither can be known before the HTML exists. `astro dev`
-// skips this and serves everything in full.
+// skips this and serves everything in full. It also holds the page's script
+// back until the first paint.
 import { createHash } from "node:crypto";
 import { glob, readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -81,6 +82,18 @@ async function purge(css: string, page: string, scripts: ScriptAdditions) {
   return code.trim();
 }
 
+/**
+ * Starts a page's inline script just after the first paint. The browser would
+ * otherwise run it first, and the page showed up about 100ms later on a phone.
+ */
+function runAfterFirstPaint(page: string) {
+  return page.replace(
+    /<script type="module">([\s\S]*?)<\/script>/g,
+    (_, code: string) =>
+      `<script type="module">requestAnimationFrame(()=>setTimeout(()=>{${code}}))</script>`,
+  );
+}
+
 const ENTITIES: Record<string, string> = { lt: "<", gt: ">", amp: "&", quot: '"' };
 
 /** Every character the pages can show. */
@@ -138,6 +151,9 @@ export default function shrink(): AstroIntegration {
           }
         }
         await Promise.all(fonts.map((font) => rm(join(assets, font))));
+
+        // Not the scenes, whose scripts draw their first frame.
+        for (const i of groups[1]) pages[i] = runAfterFirstPaint(pages[i]);
 
         const scripts = await readScriptAdditions();
         await Promise.all(
