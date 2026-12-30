@@ -24,8 +24,8 @@ importers:
         specifier: ^7.5.3
         version: 7.5.3(@types/node@26.6.12)(esbuild@0.28.2)(yaml@2.9.1)
       catppuccin-neu:
-        specifier: github:BalajiLeninrajan/catppuccin-neu#v2.0.1
-        version: https://codeload.github.com/BalajiLeninrajan/catppuccin-neu/tar.gz/8ca6cd1f8263b96617118cf8949e094d9b991d98
+        specifier: github:BalajiLeninrajan/catppuccin-neu#v3.0.0
+        version: https://codeload.github.com/BalajiLeninrajan/catppuccin-neu/tar.gz/079445c5e735193db5ccd17dc29e46c5a008e119
       esbuild:
         specifier: ^0.28.2
         version: 0.28.2
@@ -1021,9 +1021,9 @@ packages:
     resolution: {integrity: sha512-yQbXgO/OSZVD2IsiLlro+7Hf6Q18EJrKSEsdoMzKePKXct3gvD8oLcOQdIzGupr5Fj+EDe8gO/lxc1BzfMpxvA==}
     engines: {node: '>=8'}
 
-  catppuccin-neu@https://codeload.github.com/BalajiLeninrajan/catppuccin-neu/tar.gz/8ca6cd1f8263b96617118cf8949e094d9b991d98:
-    resolution: {tarball: https://codeload.github.com/BalajiLeninrajan/catppuccin-neu/tar.gz/8ca6cd1f8263b96617118cf8949e094d9b991d98}
-    version: 2.0.1
+  catppuccin-neu@https://codeload.github.com/BalajiLeninrajan/catppuccin-neu/tar.gz/079445c5e735193db5ccd17dc29e46c5a008e119:
+    resolution: {tarball: https://codeload.github.com/BalajiLeninrajan/catppuccin-neu/tar.gz/079445c5e735193db5ccd17dc29e46c5a008e119}
+    version: 3.0.0
     engines: {node: '>=18'}
     hasBin: true
 
@@ -2886,7 +2886,7 @@ snapshots:
     dependencies:
       fill-range: 7.1.1
 
-  catppuccin-neu@https://codeload.github.com/BalajiLeninrajan/catppuccin-neu/tar.gz/8ca6cd1f8263b96617118cf8949e094d9b991d98: {}
+  catppuccin-neu@https://codeload.github.com/BalajiLeninrajan/catppuccin-neu/tar.gz/079445c5e735193db5ccd17dc29e46c5a008e119: {}
 
   ccount@2.0.1: {}
 

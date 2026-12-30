@@ -16,7 +16,7 @@
     "@fontsource-variable/jetbrains-mono": "^6.0.1",
     "@types/node": "^26.6.12",
     "astro": "^7.5.3",
-    "catppuccin-neu": "github:BalajiLeninrajan/catppuccin-neu#v2.0.1",
+    "catppuccin-neu": "github:BalajiLeninrajan/catppuccin-neu#v3.0.0",
     "esbuild": "^0.28.2",
     "purgecss": "^9.1.0",
     "subset-font": "^2.10.0",

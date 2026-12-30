@@ -10,7 +10,8 @@
    <a>; the name's link stretches its ::after over the card instead, and
    the buttons stack above it. The recipe only lifts and presses a card
    inside a link (a > .accent-card), so the lift, press and focus ring are
-   restated here off the stretched link.
+   restated here off the stretched link. Held, the card slides all the way
+   down over its plate, and the link's ::after covers the strip it leaves.
    Package gap: the recipe could key them off a stretched link too. */
 .project-card { position: relative; }
 .project-card .card-link { color: inherit; text-decoration: none; }
@@ -20,12 +21,13 @@
 .project-card:has(.card-link:hover) strong { color: var(--mauve); }
 .project-card:has(.card-link:hover) {
   transform: translate(-1px, -1px);
-  box-shadow: var(--cn-plate-hover), var(--hard-extra);
+  box-shadow: var(--cn-plate-hover);
 }
 .project-card:has(.card-link:active) {
-  transform: translate(calc(var(--hard-offset) / 2), calc(var(--hard-offset) / 2));
-  box-shadow: var(--cn-plate-half), var(--hard-extra);
+  transform: translate(var(--hard-offset), var(--hard-offset));
+  box-shadow: var(--cn-plate-flush);
   transition-timing-function: var(--ease-out);
   transition-duration: var(--t-press);
 }
+.project-card .card-link:active::after { inset: calc(-2px - var(--hard-offset)) 0 0 calc(-2px - var(--hard-offset)); }
 .project-card:has(.card-link:focus-visible) { outline: 2px solid var(--mauve); outline-offset: 3px; }
