@@ -1,0 +1,163 @@
+---
+import Scene from "../../layouts/Scene.astro";
+import Coin from "../../scenes/salt/Coin.astro";
+import { heap, newCoin } from "../../scenes/salt/heap";
+---
+
+<Scene title="salt">
+  <div class="st" aria-hidden="true">
+    <figure class="st-jar cn-m-0">
+      <div class="st-chute">
+        <svg viewBox="0 0 14 14">
+          <Coin x={7} y={7} r={6.5} color="var(--peach)" />
+        </svg>
+      </div>
+      <div class="st-lid"></div>
+      <div class="st-glass">
+        <div class="st-inside">
+          <svg viewBox="0 0 100 154" preserveAspectRatio="xMidYMax slice">
+            {heap.map((coin) => <Coin {...coin} />)}
+            <Coin {...newCoin} class="st-new" style={`--fall: ${-(newCoin.y + newCoin.r)}px`} />
+          </svg>
+        </div>
+        <span class="st-label"><span class="cn-microlabel">Swear jar</span></span>
+      </div>
+    </figure>
+    <div class="st-count">
+      <span class="cn-microlabel">You swore</span>
+      <b class="cn-value-lg">1,33<span class="st-digit"><span>7<br />8</span></span></b>
+      <span class="cn-meta">times at your agents</span>
+      <ul class="legend">
+        <li class="legend-item" style="--series: var(--peach)">Claude Code</li>
+        <li class="legend-item" style="--series: var(--green)">Codex</li>
+        <li class="legend-item" style="--series: var(--blue)">Cursor</li>
+      </ul>
+    </div>
+  </div>
+</Scene>
+
+<style is:global>
+  /* salt's swear jar (packages/site/src/styles.css, the st- rules), a
+     size down: every swear is one coin, heaped in its harness's colour.
+     On hover one more coin goes in through the slot, lands on the heap,
+     and the count rolls over to 1,338. */
+  .st { display: flex; align-items: center; gap: 28px; }
+  .st-jar {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    width: 100px;
+    --rim: color-mix(in srgb, var(--mauve) 40%, var(--surface-1));
+  }
+  .st-lid {
+    position: relative;
+    z-index: 1;
+    width: 72%;
+    height: 11px;
+    margin-bottom: -2px;
+    background: var(--surface-0);
+    border: 1px solid var(--rim);
+    border-radius: var(--cn-radius-control);
+    box-shadow: 0 7px 9px -1px var(--crust), 0 2px 3px var(--crust), var(--neu-raised-soft);
+  }
+  .st-lid::after {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    translate: -50% -50%;
+    width: 34%;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--crust);
+    box-shadow: var(--neu-inset-soft);
+  }
+  .st-glass {
+    position: relative;
+    width: 100%;
+    height: 147px;
+    padding: 7px;
+    background: var(--base);
+    border: 1.5px solid var(--rim);
+    border-radius: 22% 22% 34% 34% / 9% 9% 16% 16%;
+    box-shadow: var(--neu-raised);
+  }
+  .st-inside {
+    position: relative;
+    height: 100%;
+    overflow: clip;
+    border-radius: 20% 20% 32% 32% / 7% 7% 14% 14%;
+    background: color-mix(in srgb, var(--crust) 30%, var(--base));
+  }
+  .st-inside::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(to right,
+      transparent 11%,
+      color-mix(in srgb, var(--text) 16%, transparent) 14% 20%,
+      transparent 23%);
+    box-shadow: var(--neu-inset);
+  }
+  .st-inside svg { display: block; width: 100%; height: 100%; }
+  .st-label {
+    position: absolute;
+    top: 42%;
+    left: 50%;
+    translate: -50% 0;
+    rotate: -3deg;
+    filter: drop-shadow(0 2px 3px color-mix(in srgb, var(--crust) 70%, transparent));
+  }
+  .st-label > span {
+    display: block;
+    padding: 3px 8px;
+    white-space: nowrap;
+    color: var(--crust);
+    background: var(--rosewater);
+    clip-path: polygon(
+      3% 0, 30% 2%, 62% 0, 97% 3%,
+      100% 16%, 96% 31%, 99% 47%, 95% 63%, 100% 80%, 97% 100%,
+      68% 97%, 35% 100%, 2% 97%,
+      0 84%, 4% 68%, 0 52%, 3% 36%, 0 19%);
+  }
+  .st-coin-face { fill: color-mix(in srgb, var(--accent) 88%, var(--base)); }
+  .st-coin-rim { fill: none; stroke: color-mix(in srgb, var(--accent) 50%, var(--crust)); stroke-width: 1; }
+
+  /* The new coin: over the lid it sinks into the slot, clipped at the
+     slot's line; inside it falls onto the heap. */
+  .st-chute {
+    position: absolute;
+    z-index: 2;
+    bottom: calc(100% - 6px);
+    left: 50%;
+    translate: -50% 0;
+    width: 14px;
+    height: 30px;
+    overflow: clip;
+  }
+  .st-chute svg { display: block; width: 14px; height: 14px; animation: st-in 1.4s both; }
+  @keyframes st-in {
+    0% { transform: translateY(0); opacity: 0; animation-timing-function: var(--ease-in); }
+    12% { opacity: 1; animation-timing-function: var(--ease-in); }
+    40%, 100% { transform: translateY(32px); opacity: 1; }
+  }
+  .st-new { animation: st-land 1.4s both; }
+  @keyframes st-land {
+    0%, 40% { transform: translateY(var(--fall)); opacity: 0; animation-timing-function: var(--ease-in); }
+    41% { opacity: 1; animation-timing-function: var(--ease-in); }
+    68% { transform: none; animation-timing-function: var(--ease-out); }
+    76% { transform: translateY(-3px); animation-timing-function: var(--ease-in); }
+    84%, 100% { transform: none; opacity: 1; }
+  }
+
+  .st-count { display: grid; gap: 6px; }
+  .st-count .cn-value-lg { color: var(--text); }
+  /* The last digit rolls from 7 to 8 as the coin lands. */
+  .st-digit { display: inline-block; height: 1lh; overflow: clip; vertical-align: bottom; }
+  .st-digit > span { display: block; animation: st-roll 1.4s both; }
+  @keyframes st-roll {
+    0%, 68% { transform: none; animation-timing-function: var(--ease-out); }
+    84%, 100% { transform: translateY(-1lh); }
+  }
+  .st-count .legend { margin-top: 6px; flex-direction: column; align-items: flex-start; gap: 4px; }
+</style>

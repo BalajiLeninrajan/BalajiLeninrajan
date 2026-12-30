@@ -1,0 +1,22 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Icon from "./Icon.astro";
+
+interface Props extends HTMLAttributes<"a"> {
+  icon: string;
+  label: string;
+  large?: boolean;
+}
+const { icon, label, large = false, href, title = label, ...rest } = Astro.props;
+const external = String(href).startsWith("http");
+---
+
+<a
+  class:list={["btn is-icon", large && "is-lg", "cn-tone-mauve cn-raised-soft cn-pressable"]}
+  href={href}
+  target={external ? "_blank" : undefined}
+  rel={external ? "noopener" : undefined}
+  aria-label={label}
+  title={title}
+  {...rest}><Icon name={icon} /></a
+>

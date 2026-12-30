@@ -1,0 +1,41 @@
+---
+import type { Project } from "../data/projects";
+import Accordion from "./Accordion.astro";
+import ProjectLinks from "./ProjectLinks.astro";
+
+interface Props {
+  project: Project;
+}
+const { name, stack, summary, links, scene } = Astro.props.project;
+
+// Small enough to inline, which saves a phone eight requests.
+const thumbs = import.meta.glob<string>("../images/thumbs/*.svg", {
+  query: "?inline",
+  import: "default",
+  eager: true,
+});
+---
+
+<Accordion
+  group="projects"
+  class:list={["project-row", scene && "has-card"]}
+  data-project={name}
+>
+  <Fragment slot="label">
+    {
+      scene && (
+        <img
+          class="project-thumb"
+          src={thumbs[`../images/thumbs/${scene.slug}.svg`]}
+          alt=""
+          width="40"
+          height="40"
+        />
+      )
+    }
+    <p>{name}</p>
+    <span class="cn-meta">{stack.join(" · ")}</span>
+  </Fragment>
+  <p>{summary}</p>
+  <ProjectLinks links={links} class="cn-gap-16 cn-mt-16" large />
+</Accordion>

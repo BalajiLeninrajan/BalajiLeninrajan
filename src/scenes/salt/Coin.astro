@@ -1,0 +1,17 @@
+---
+interface Props {
+  x: number;
+  y: number;
+  r: number;
+  color: string;
+  class?: string;
+  style?: string;
+}
+const { x, y, r, color, class: className, style = "" } = Astro.props;
+const round = (n: number) => Math.round(n * 100) / 100;
+---
+
+<g class={className} style={`--accent: ${color}; ${style}`}>
+  <circle class="st-coin-face" cx={round(x)} cy={round(y)} r={r}></circle>
+  <circle class="st-coin-rim" cx={round(x)} cy={round(y)} r={round(r * 0.68)}></circle>
+</g>

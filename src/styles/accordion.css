@@ -1,0 +1,29 @@
+/* The stack sheds its side padding and pulls out by 8px, so row titles land
+   near the column edge while the open row's wash keeps 8px from the screen
+   edge. */
+.accordion-stack {
+  padding-inline: 0;
+  margin-inline: -8px;
+}
+
+/* Each accordion holds one sentence. The row title keeps the package's 16px
+   and the copy sets a step under it, so the title leads by size: it is a
+   <p>, which the recipe sets at the copy's weight. */
+.accordion .fold p { font-size: 14px; line-height: 1.6; }
+
+/* Under 760px the recipe wraps the label so its meta drops under the title.
+   A title longer than the row then pushed the chevron onto a line of its
+   own, so the title shrinks to share its line with the chevron. */
+.accordion > label > p { flex: 1 1 0; min-width: 0; }
+
+@media (min-width: 521px) {
+  .accordion > label { font-size: 18px; }
+  .accordion .fold p { font-size: 15px; }
+}
+
+/* The stack pulls out by the label's own 12px, capped 4px short of the
+   screen edge. */
+@media (min-width: 761px) {
+  .accordion-stack { margin-inline: calc(-1 * min(12px, var(--page-gutter) - 4px)); }
+  .accordion > label > p { flex: initial; min-width: auto; }
+}

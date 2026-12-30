@@ -1,0 +1,17 @@
+/* The site's own styles, over the catppuccin-neu package. They are unlayered,
+   so they win over the package's cascade layers. Mobile first: base rules are
+   the phone page, and min-width queries add the wider ones on top.
+
+   521px   the type steps up a size
+   761px   projects with a scene turn from rows into image cards
+   1000px  the intro becomes a column that stays put beside the content */
+@import "catppuccin-neu/css/index.css";
+@import "./layout.css";
+@import "./intro.css";
+@import "./accordion.css";
+@import "./project-rows.css";
+@import "./project-cards.css";
+@import "./project-art.css";
+@import "./scroll-cue.css";
+@import "./avocado-sidebar.css";
+@import "./avocado-phone.css";

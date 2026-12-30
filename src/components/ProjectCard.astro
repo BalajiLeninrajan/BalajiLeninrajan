@@ -1,0 +1,29 @@
+---
+import type { Project } from "../data/projects";
+import ProjectArt from "./ProjectArt.astro";
+import ProjectLinks from "./ProjectLinks.astro";
+
+interface Props {
+  project: Project;
+}
+const { name, stack, summary, links, scene } = Astro.props.project;
+const [main] = links;
+---
+
+<div class="project-card accent-card cn-stack cn-gap-12" data-project={name}>
+  {scene && <ProjectArt {...scene} />}
+  <div class="cn-stack cn-gap-4">
+    <strong class="cn-name"
+      ><a
+        class="card-link"
+        href={main.href}
+        target="_blank"
+        rel="noopener"
+        data-track={main.kind === "github" ? "repo" : "site"}>{name}</a
+      ></strong
+    >
+    <span class="cn-meta">{stack.join(" · ")}</span>
+  </div>
+  <p class="cn-m-0">{summary}</p>
+  <ProjectLinks links={links} class="cn-gap-12" />
+</div>

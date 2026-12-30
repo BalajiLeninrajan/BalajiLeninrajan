@@ -1,0 +1,23 @@
+---
+import { jobs } from "../data/jobs";
+import Accordion from "./Accordion.astro";
+---
+
+<section id="work">
+  <h2 class="cn-microlabel cn-mb-0">Experience</h2>
+  <div class="accordion-stack">
+    {
+      jobs.map(({ company, role, dates, summary }) => (
+        <Accordion group="work">
+          <Fragment slot="label">
+            <p>
+              {company} <span class="cn-text-overlay-1">· {role}</span>
+            </p>
+            <span class="cn-meta">{dates}</span>
+          </Fragment>
+          <p>{summary}</p>
+        </Accordion>
+      ))
+    }
+  </div>
+</section>
