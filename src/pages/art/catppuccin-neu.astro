@@ -27,39 +27,33 @@ import Scene from "../../layouts/Scene.astro";
   .live-dot { animation-duration: 2s; }
 
   /* On hover each control takes its turn: the primary hovers pink and
-     presses, Export presses, and the switch flips on. The primary
-     and the paddle restate the recipe's own fill: the primary moves
-     --cn-fill so its ramp and grain stay, and the paddle paints the
-     ramp and the on bar when on. */
+     presses, Export presses, and the switch flips on. A press slides the
+     button all the way down over its plate. The primary moves --cn-fill so
+     its ramp and grain stay, and the switch lights its track as the paddle
+     slides across. */
   @keyframes press-primary {
-    0%, 4% { transform: none; --cn-fill: var(--mauve); box-shadow: var(--cn-plate), var(--hard-extra); }
-    10% { transform: translate(-1px, -1px); --cn-fill: var(--pink); }
-    16%, 22% { transform: translate(2px, 2px); --cn-fill: var(--pink); box-shadow: var(--cn-plate-half), var(--hard-extra); }
-    30% { transform: none; --cn-fill: var(--pink); box-shadow: var(--cn-plate), var(--hard-extra); }
-    38%, 100% { transform: none; --cn-fill: var(--mauve); }
+    0%, 4% { transform: none; --cn-fill: var(--mauve); box-shadow: var(--cn-plate); }
+    10% { transform: translate(-1px, -1px); --cn-fill: var(--pink); box-shadow: var(--cn-plate-hover); }
+    16%, 22% { transform: translate(var(--hard-offset), var(--hard-offset)); --cn-fill: var(--pink); box-shadow: var(--cn-plate-flush); }
+    30% { transform: none; --cn-fill: var(--pink); box-shadow: var(--cn-plate); }
+    38%, 100% { transform: none; --cn-fill: var(--mauve); box-shadow: var(--cn-plate); }
   }
   @keyframes press-secondary {
-    0%, 30% { transform: none; border-color: var(--edge); box-shadow: var(--cn-plate), var(--hard-extra); }
-    36% { transform: translate(-1px, -1px); border-color: color-mix(in srgb, var(--mauve) 45%, var(--edge)); }
-    42%, 48% { transform: translate(2px, 2px); box-shadow: var(--cn-plate-half), var(--hard-extra); border-color: color-mix(in srgb, var(--mauve) 45%, var(--edge)); }
-    56% { transform: none; box-shadow: var(--cn-plate), var(--hard-extra); }
-    62%, 100% { border-color: var(--edge); }
+    0%, 30% { transform: none; box-shadow: var(--cn-plate), var(--neu-plate-cast); }
+    36% { transform: translate(-1px, -1px); box-shadow: var(--cn-plate-hover), var(--neu-plate-cast); }
+    42%, 48% { transform: translate(var(--hard-offset), var(--hard-offset)); box-shadow: var(--cn-plate-flush), var(--neu-plate-seam); }
+    56%, 100% { transform: none; box-shadow: var(--cn-plate), var(--neu-plate-cast); }
+  }
+  @keyframes flip-track {
+    0%, 64% { background: var(--cn-surface-sunken); box-shadow: inset 0 0 0 1px var(--control-edge), var(--neu-inset); }
+    72%, 100% { background: var(--cn-fill-ramp) border-box var(--cn-fill); box-shadow: var(--neu-inset-fill); }
   }
   @keyframes flip {
-    0%, 64% {
-      translate: 0 0; border-color: var(--control-edge); background-color: var(--cn-surface-raised); background-image: none;
-      box-shadow: var(--neu-raised-soft); transform: perspective(120px) rotateY(16deg);
-      animation-timing-function: var(--ease-spring);
-    }
-    78%, 100% {
-      translate: 23px 0; border-color: var(--mauve); --cn-fill: var(--mauve); background-color: var(--cn-fill);
-      background-image: linear-gradient(var(--cn-fg-on-accent), var(--cn-fg-on-accent)), var(--cn-fill-ramp);
-      background-size: 2px 8px, auto; background-position: center; background-repeat: no-repeat;
-      box-shadow: var(--cn-switch-glow), var(--cn-gloss-inset);
-      transform: perspective(120px) rotateY(-16deg);
-    }
+    0%, 64% { translate: 0 0; background: var(--control-mark); }
+    72%, 100% { translate: 22px 0; background: var(--cn-fg-on-accent); }
   }
   .btn-primary { animation: press-primary 1.8s both; }
   .btn-secondary { animation: press-secondary 1.8s both; }
+  .switch { --cn-fill: var(--mauve); animation: flip-track 1.8s both; }
   .switch::after { animation: flip 1.8s both; }
 </style>
